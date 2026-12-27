@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Normativa Policía | El Parche RP</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .collapsible {
+            background-color: var(--accent-color);
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .active,
+        .collapsible:hover {
+            background-color: #555;
+        }
+
+        .content-collapsible {
+            padding: 0 18px;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+        }
+
+        .content-collapsible[hidden] {
+            display: none;
+        }
+
+        .content-collapsible:not([hidden]) {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="pageSidebar" aria-expanded="false">☰</button>
+
+    <div class="modules-nav" id="modulesNav">
+        <button type="button" class="modules-toggle" aria-expanded="false"
+            aria-controls="modulesList">Normativas ▾</button>
+        <ul id="modulesList" hidden>
+            <li><a href="/normativa.html">🏠 Normativa</a></li>
+            <li><a href="/general.html">📘 General</a></li>
+            <li><a href="/policia.html" aria-current="page">🚓 Policía</a></li>
+            <li><a href="/ems.html">🚑 EMS</a></li>
+            <li><a href="/mecanicos.html">🔧 Mecánicos</a></li>
+            <li><a href="/civiles.html">🧑‍🤝‍🧑 Civiles</a></li>
+            <li><a href="/zombies.html">🧟 Normativa Zombi</a></li>
+            <li><a href="/creator.html">🚀 Creador de Contenido</a></li>
+            <li><a href="/conflictos.html">📜 Resolución de Conflictos</a></li>
+        </ul>
+    </div>
+
+    <aside class="sidebar" id="pageSidebar">
+        <img src="/assets/images/Logo_El_Parche.png" alt="Logo de El Parche RP" class="sidebar-logo">
+        <h2>📘 El Parche RP</h2>
+
+
+
+        <h3>Índice LSPD</h3>
+        <nav>
+            <a href="#principios">🛡️ Principios Generales</a>
+            <a href="#requisitos">📝 Requisitos</a>
+            <a href="#jerarquia">🎖️ Jerarquía</a>
+            <a href="#fuerza">⚠️ Uso de Fuerza</a>
+            <a href="#procedimientos">📋 Procedimientos</a>
+            <a href="#tiroteos">🔫 Tiroteos</a>
+            <a href="#prohibiciones">🚫 Prohibiciones</a>
+            <a href="#disciplina">📏 Disciplina</a>
+            <a href="#manual-avanzado">📚 Manual Avanzado</a>
+            <a href="#jerga">📻 Jerga Radial</a>
+            <a href="#protocolos">🧭 Protocolos</a>
+            <a href="#legal">⚖️ Legal</a>
+            <a href="#examenes">🎓 Exámenes</a>
+            <a href="#plantillas">🧾 Plantillas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="search-box">
+            <input type="search" id="searchInput" aria-label="Buscar en Normativa Policial" placeholder="🔍 Buscar en Normativa Policial...">
+        </div>
+
+        <section id="principios">
+            <h1>🚓 Normativa General de la Policía</h1>
+            <h2>1. Principios Generales</h2>
+            <p>La Policía es una institución IC encargada de mantener el orden, hacer cumplir la ley y proteger la vida
+                de los ciudadanos.</p>
+            <p>Todo oficial debe priorizar:</p>
+            <ul>
+                <li>RP serio y coherente</li>
+                <li>Uso proporcional de la fuerza</li>
+                <li>Respeto a la jerarquía</li>
+                <li>Separación total IC / OOC</li>
+            </ul>
+        </section>
+
+        <section id="requisitos">
+            <h2>2. Requisitos para ser Policía</h2>
+            <ul>
+                <li>Examen OOC aprobado</li>
+                <li>Entrevista IC</li>
+                <li>Conocimiento básico de códigos y procedimientos</li>
+                <li>Micrófono funcional y buena comunicación</li>
+                <li>Historial limpio de sanciones graves</li>
+            </ul>
+        </section>
+
+        <section id="jerarquia">
+            <h2>3. Jerarquía y Cadena de Mando</h2>
+            <p>Todo oficial debe obedecer la cadena de mando.</p>
+            <p><strong>Ejemplo:</strong> Cadete > Oficial > Sargento > Teniente > Capitán > Comandante</p>
+            <p class="danger">❗ Saltarse la jerarquía sin justificación IC es falta sancionable.</p>
+        </section>
+
+        <section id="fuerza">
+            <h2>4. Uso Progresivo de la Fuerza</h2>
+            <p>La fuerza solo se usa cuando es necesaria, proporcional y justificada.</p>
+            <ol>
+                <li>Presencia policial</li>
+                <li>Órdenes verbales</li>
+                <li>Control físico</li>
+                <li>Armas no letales</li>
+                <li>Fuerza letal (último recurso)</li>
+            </ol>
+            <p class="danger">⚠️ El uso indebido de armas genera sanción grave.</p>
+        </section>
+
+        <section id="procedimientos">
+            <h2>5. Procedimientos Básicos</h2>
+            <h3>🔹 Identificación y Cacheo</h3>
+            <ul>
+                <li>Siempre con motivo IC</li>
+                <li>Cacheo solo si existe sospecha razonable</li>
+                <li>Nunca abusivo o repetitivo</li>
+            </ul>
+            <h3>🔹 Detención</h3>
+            <ul>
+                <li>Leer cargos IC</li>
+                <li>Explicar motivo</li>
+                <li>Traslado seguro</li>
+            </ul>
+            <h3>🔹 Custodia</h3>
+            <ul>
+                <li>Proteger la vida del detenido</li>
+                <li>No abandonar custodia</li>
+                <li>Coordinar con EMS si es necesario</li>
+            </ul>
+        </section>
+
+        <section id="tiroteos">
+            <h2>6. Tiroteos y Uso de Armas</h2>
+            <ul>
+                <li>Priorizar cobertura y negociación</li>
+                <li>No disparar sin identificación clara</li>
+                <li>Evitar daños colaterales</li>
+                <li>Reportar siempre disparos</li>
+            </ul>
+        </section>
+
+        <section id="escenas">
+            <h2>7. Escenas y Roleplay</h2>
+            <ul>
+                <li>Respetar escenas activas</li>
+                <li>No romper rol</li>
+                <li>No abusar de poder policial</li>
+                <li>Coordinar con EMS y Bomberos</li>
+            </ul>
+        </section>
+
+        <section id="comunicacion">
+            <h2>8. Comunicación y Radio</h2>
+            <ul>
+                <li>Uso correcto de radio</li>
+                <li>Información clara y concisa</li>
+                <li>No spam</li>
+                <li>Mantener rol en todo momento</li>
+            </ul>
+        </section>
+
+        <section id="prohibiciones">
+            <h2>9. Prohibiciones</h2>
+            <ul>
+                <li>❌ PowerGaming</li>
+                <li>❌ MetaGaming</li>
+                <li>❌ Corrupción sin rol autorizado</li>
+                <li>❌ Abuso de fuerza</li>
+                <li>❌ Faltas de respeto IC/OOC</li>
+            </ul>
+        </section>
+
+        <section id="disciplina">
+            <h2>10. Régimen Disciplinario</h2>
+            <h3>Faltas Leves</h3>
+            <p>Mala comunicación, errores menores de procedimiento.</p>
+            <p><strong>Sanción:</strong> Advertencia, Strike.</p>
+
+            <h3>Faltas Graves</h3>
+            <p>Uso indebido de armas, abuso de poder, romper rol.</p>
+            <p><strong>Sanción:</strong> Suspensión, Retiro del cargo.</p>
+
+            <h3>Faltas Muy Graves</h3>
+            <p>Corrupción no autorizada, toxicidad OOC, daño grave al rol del servidor.</p>
+            <p><strong>Sanción:</strong> Expulsión definitiva.</p>
+        </section>
+
+        <section id="ic-ooc">
+            <h2>11. Relación IC / OOC</h2>
+            <ul>
+                <li>Problemas OOC se tratan fuera del rol</li>
+                <li>Nunca usar información OOC en IC</li>
+                <li>Staff tiene la última palabra</li>
+            </ul>
+        </section>
+
+        <section id="disposicion">
+            <h2>12. Disposición Final</h2>
+            <p>El desconocimiento de la normativa NO exime de responsabilidad.</p>
+            <p>El incumplimiento reiterado puede llevar a la expulsión permanente del cuerpo policial.</p>
+            <p><em>📌 Esta normativa puede actualizarse según necesidad del servidor.</em></p>
+        </section>
+
+        <hr style="border: 2px solid var(--accent-color); margin: 40px 0;">
+
+        <section id="manual-avanzado">
+            <h1>🚓 Manual Avanzado Policía RP</h1>
+            <p>Servidor FiveM – Documento Operativo</p>
+        </section>
+
+        <section id="jerga">
+            <h2>📻 Jerga Radial Policial Avanzada</h2>
+            <h3>Principios de Comunicación</h3>
+            <ul>
+                <li>Clara, breve y sin emociones.</li>
+                <li>Prohibido gritar, insultar o saturar frecuencia.</li>
+                <li>Prioridad siempre al tráfico crítico.</li>
+            </ul>
+
+            <button class="collapsible" type="button" aria-expanded="false" aria-controls="radio-codes">Códigos 10 (Comunicación general)</button>
+            <div class="content-collapsible" id="radio-codes" hidden>
+                <table>
+                    <tr>
+                        <th>Código</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>10-01</td>
+                        <td>No se escucha / mala señal</td>
+                    </tr>
+                    <tr>
+                        <td>10-02</td>
+                        <td>Señal clara</td>
+                    </tr>
+                    <tr>
+                        <td>10-03</td>
+                        <td>Alto a la transmisión</td>
+                    </tr>
+                    <tr>
+                        <td>10-04</td>
+                        <td>Recibido / entendido</td>
+                    </tr>
+                    <tr>
+                        <td>10-05</td>
+                        <td>Ocupado</td>
+                    </tr>
+                    <tr>
+                        <td>10-06</td>
+                        <td>Fuera de servicio</td>
+                    </tr>
+                    <tr>
+                        <td>10-80</td>
+                        <td>En servicio</td>
+                    </tr>
+                    <tr>
+                        <td>10-10</td>
+                        <td>Repita</td>
+                    </tr>
+                    <tr>
+                        <td>10-20</td>
+                        <td>Ubicación</td>
+                    </tr>
+                    <tr>
+                        <td>10-21</td>
+                        <td>Llamar por teléfono</td>
+                    </tr>
+                    <tr>
+                        <td>10-22</td>
+                        <td>Cancelar</td>
+                    </tr>
+                    <tr>
+                        <td>10-23</td>
+                        <td>En escena</td>
+                    </tr>
+                    <tr>
+                        <td>10-24</td>
+                        <td>Asignación finalizada</td>
+                    </tr>
+                    <tr>
+                        <td>10-33</td>
+                        <td>Emergencia radial (canal limpio)</td>
+                    </tr>
+                    <tr>
+                        <td>10-76</td>
+                        <td>En camino</td>
+                    </tr>
+                    <tr>
+                        <td>10-78</td>
+                        <td>Solicito apoyo</td>
+                    </tr>
+                    <tr>
+                        <td>10-97</td>
+                        <td>En ruta</td>
+                    </tr>
+                    <tr>
+                        <td>10-98</td>
+                        <td>Trabajo completado</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button class="collapsible" type="button" aria-expanded="false" aria-controls="traffic-codes">Tránsito y Vehicular</button>
+            <div class="content-collapsible" id="traffic-codes" hidden>
+                <table>
+                    <tr>
+                        <th>Código</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>10-38</td>
+                        <td>Parada de tráfico</td>
+                    </tr>
+                    <tr>
+                        <td>10-50</td>
+                        <td>Accidente de tránsito</td>
+                    </tr>
+                    <tr>
+                        <td>10-51</td>
+                        <td>Solicitar grúa</td>
+                    </tr>
+                    <tr>
+                        <td>10-52</td>
+                        <td>Solicitar ambulancia</td>
+                    </tr>
+                    <tr>
+                        <td>10-55</td>
+                        <td>Conductor bajo efectos</td>
+                    </tr>
+                    <tr>
+                        <td>10-57</td>
+                        <td>Choque y fuga</td>
+                    </tr>
+                    <tr>
+                        <td>10-80</td>
+                        <td>Persecución vehicular</td>
+                    </tr>
+                    <tr>
+                        <td>10-28</td>
+                        <td>Verificar placa</td>
+                    </tr>
+                    <tr>
+                        <td>10-29</td>
+                        <td>Verificar antecedentes</td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <button class="collapsible" type="button" aria-expanded="false" aria-controls="crime-codes">Situaciones Delictivas</button>
+            <div class="content-collapsible" id="crime-codes" hidden>
+                <table>
+                    <tr>
+                        <th>Código</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>10-10</td>
+                        <td>Pelea en curso</td>
+                    </tr>
+                    <tr>
+                        <td>10-16</td>
+                        <td>Violencia doméstica</td>
+                    </tr>
+                    <tr>
+                        <td>10-30</td>
+                        <td>Alarma activada</td>
+                    </tr>
+                    <tr>
+                        <td>10-31</td>
+                        <td>Robo en proceso</td>
+                    </tr>
+                    <tr>
+                        <td>10-32</td>
+                        <td>Persona armada</td>
+                    </tr>
+                    <tr>
+                        <td>10-34</td>
+                        <td>Disturbio</td>
+                    </tr>
+                    <tr>
+                        <td>10-71</td>
+                        <td>Disparos reportados</td>
+                    </tr>
+                    <tr>
+                        <td>10-89</td>
+                        <td>Amenaza de bomba</td>
+                    </tr>
+                    <tr>
+                        <td>10-90</td>
+                        <td>Robo bancario</td>
+                    </tr>
+                    <tr>
+                        <td>10-95</td>
+                        <td>Sospechoso bajo custodia</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button class="collapsible" type="button" aria-expanded="false" aria-controls="officer-status-codes">Estado del Oficial</button>
+            <div class="content-collapsible" id="officer-status-codes" hidden>
+                <table>
+                    <tr>
+                        <th>Código</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>10-41</td>
+                        <td>Inicio de turno</td>
+                    </tr>
+                    <tr>
+                        <td>10-42</td>
+                        <td>Fin de turno</td>
+                    </tr>
+                    <tr>
+                        <td>10-13</td>
+                        <td>Oficial necesita ayuda inmediata</td>
+                    </tr>
+                    <tr>
+                        <td>10-99</td>
+                        <td>Oficial en peligro</td>
+                    </tr>
+                </table>
+            </div><br>
+            <br>
+            <h3><span aria-label="target" role="img">🎯</span> Códigos de Prioridad (MUY importante para RP serio)
+            </h3>
+            <p>En vez de gritar todo por radio, usen prioridades:</p>
+            <ul>
+                <li><span aria-label="blue circle" role="img">🔵</span> Código 1 → Rutina (sin sirenas)</li>
+                <li><span aria-label="yellow circle" role="img">🟡</span> Código 2 → Urgente (sin sirena, rápido)
+                </li>
+                <li><span aria-label="red circle" role="img">🔴</span> Código 3 → Emergencia (sirenas y luces)</li>
+                <li><span aria-label="black circle" role="img">⚫</span> Código 5 → Zona de alto riesgo (nadie entra
+                    sin autorización)</li>
+            </ul>
+        </section>
+
+        <section id="protocolos">
+            <h2>🧭 Protocolo de Incidentes Grandes</h2>
+            <h3>🔫 Tiroteos Múltiples</h3>
+            <ol>
+                <li>Asegurar cobertura.</li>
+                <li>Solicitar refuerzos y EMS.</li>
+                <li>Perímetro interno y externo.</li>
+                <li>Neutralizar amenazas.</li>
+                <li>Preservar escena y evidencias.</li>
+            </ol>
+
+            <h3>🚓 Persecuciones Largas</h3>
+            <ul>
+                <li>Máximo 3 patrullas activas.</li>
+                <li>Autorización para bloqueos.</li>
+                <li>Disparo solo si hay riesgo letal.</li>
+                <li>Cancelar si pone en peligro civiles.</li>
+            </ul>
+
+            <h3>💣 Terrorismo / Amenazas Masivas</h3>
+            <ul>
+                <li>Asume mando el rango más alto.</li>
+                <li>Zona roja inmediata.</li>
+                <li>Coordinación con Gobierno IC.</li>
+                <li>Negociación prioritaria.</li>
+            </ul>
+        </section>
+
+        <section id="legal">
+            <h2>🧑⚖️ Procedimiento Legal Completo</h2>
+            <h3>Detención</h3>
+            <ul>
+                <li>Motivo claro y roleado.</li>
+                <li>Uso proporcional de fuerza.</li>
+            </ul>
+            <h3>Lectura de Derechos</h3>
+            <p class="warning">"Tiene derecho a guardar silencio..."</p>
+            <h3>Evidencias</h3>
+            <ul>
+                <li>Fotografiar, recolectar y etiquetar.</li>
+                <li>Cadena de custodia obligatoria.</li>
+            </ul>
+            <h3>Traslado</h3>
+            <ul>
+                <li>Cacheo previo.</li>
+                <li>Registro en reporte IC.</li>
+            </ul>
+        </section>
+
+        <section id="examenes">
+            <h2>🎓 Exámenes para Policías</h2>
+            <h3>Examen OOC</h3>
+            <ul>
+                <li>Normativa general.</li>
+                <li>Anti-meta / Powergaming.</li>
+                <li>Uso de fuerza.</li>
+                <li>Aprobación mínima: 80%.</li>
+            </ul>
+            <h3>Examen IC</h3>
+            <ul>
+                <li>Escenarios prácticos.</li>
+                <li>Toma de decisiones.</li>
+                <li>Procedimientos reales.</li>
+            </ul>
+        </section>
+
+        <section id="ascensos">
+            <h2>📊 Sistema de Ascensos y Evaluaciones</h2>
+            <h3>Requisitos Generales</h3>
+            <ul>
+                <li>Tiempo mínimo en rango.</li>
+                <li>Historial limpio.</li>
+                <li>Evaluación IC positiva.</li>
+            </ul>
+            <h3>Escala Básica</h3>
+            <p>Cadete > Oficial > Sargento > Teniente > Capitán > Comisionado</p>
+            <p>Ascensos aprobados por mando y staff.</p>
+        </section>
+
+        <section id="plantillas">
+            <h2>🧾 Plantillas IC (Copiar/Pegar)</h2>
+            <div class="highlight-box">
+                <h3>📄 Reporte de Arresto</h3>
+                <p>• Fecha y hora:</p>
+                <p>• Oficial actuante:</p>
+                <p>• Sospechoso:</p>
+                <p>• Motivo legal:</p>
+                <p>• Evidencias:</p>
+
+                <hr>
+
+                <h3>🔫 Reporte de Disparos</h3>
+                <p>• Lugar:</p>
+                <p>• Unidades involucradas:</p>
+                <p>• Resultado:</p>
+
+                <hr>
+
+                <h3>🚓 Reporte de Incidente Mayor</h3>
+                <p>• Tipo de incidente:</p>
+                <p>• Mando a cargo:</p>
+                <p>• Desarrollo:</p>
+                <p>• Conclusión:</p>
+            </div>
+        </section>
+
+        <section id="protocolo-zombi">
+            <h2>Protocolo especial: incidentes biológicos y brote</h2>
+            <ul>
+                <li>Durante eventos oficiales, asegurar perímetros, proteger civiles y coordinar evacuaciones según la cadena de mando.</li>
+                <li>No declarar a una persona infectada únicamente por rumores, apariencia o información OOC. La evaluación debe sustentarse en evidencias y rol.</li>
+                <li>No entrar de forma individual en zonas restringidas de Humane ni organizar operativos de alto riesgo sin justificación y coordinación IC.</li>
+                <li>La fuerza debe ser proporcional al peligro. La existencia de infectados no elimina las normas de identificación, uso de fuerza y protección de terceros.</li>
+                <li>Las órdenes de evento y restricciones temporales del staff se aplican solo durante el evento anunciado y no reemplazan permanentemente la ley IC sin comunicación oficial.</li>
+            </ul>
+            <p>Consultar también la <a href="/zombies.html">Normativa Zombi</a>.</p>
+        </section>
+
+        <footer class="site-footer">
+            <p>Únete a nuestro Discord:</p>
+            <div class="social-links">
+                <a href="https://discord.gg/BKk8nbKr6P" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+            <p>&copy; 2026 El Parche RP. Desarrollado por Kaphex Team.</p>
+        </footer>
+    </main>
+
+    <script src="/assets/js/app.js"></script>
+</body>
+
+</html>

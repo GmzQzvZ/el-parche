@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Whitelist — El Parche RP</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/whitelist.css">
+</head>
+<body class="vp-body">
+    <div class="vp-shell">
+        <nav class="vp-nav">
+            <a class="vp-brand" href="/index.html">EL PARCHE <span>RP</span></a>
+            <div class="vp-nav-links">
+                <a href="/normativa.html">Normativa</a>
+                <a href="/admin.html">Staff</a>
+            </div>
+        </nav>
+
+        <header class="vp-hero">
+            <h1>Whitelist <span>2.0</span></h1>
+            <p>Consulta la normativa, identifica tu cuenta de Discord y presenta el examen de ingreso. Las respuestas se califican en el servidor y el intento queda registrado.</p>
+            <div class="vp-status">
+                <span id="authDot" class="vp-dot"></span>
+                <span id="authStatus">Comprobando sesión...</span>
+            </div>
+            <a id="loginButton" class="vp-button" href="/api/auth/discord/start">Ingresar con Discord</a>
+            <button id="logoutButton" class="vp-button secondary vp-hidden" type="button">Cerrar sesión</button>
+        </header>
+
+        <section class="vp-grid">
+            <article class="vp-card">
+                <h2>1. Requisitos</h2>
+                <p>Cuenta de Discord, lectura de la normativa oficial, micrófono opcional y disposición para completar el examen sin abandonar la ventana.</p>
+            </article>
+            <article class="vp-card">
+                <h2>2. Examen</h2>
+                <p>15 preguntas, selección aleatoria, tiempo configurable y aprobación inicial del 80%. Las respuestas abiertas requieren revisión manual.</p>
+            </article>
+            <article class="vp-card">
+                <h2>3. Resultado</h2>
+                <p>El resultado se guarda permanentemente. Los intentos anulados quedan registrados con motivo, pregunta en curso y fecha.</p>
+            </article>
+        </section>
+
+        <section class="vp-card" style="margin-top:24px">
+            <h2>Antes de comenzar</h2>
+            <p>Lee la <a href="/general.html">Normativa General</a> y las normativas específicas que correspondan a tu aspiración. El examen utiliza únicamente reglas oficiales publicadas.</p>
+            <div class="vp-form">
+                <label for="modality">Modalidad</label>
+                <select id="modality"></select>
+                <button id="startButton" class="vp-button" type="button" disabled>Comenzar examen</button>
+                <p id="startMessage" class="vp-error"></p>
+            </div>
+        </section>
+
+        <section class="vp-card" style="margin-top:24px">
+            <h2>Historial</h2>
+            <div id="history" class="vp-table-wrap">Inicia sesión para consultar tus evaluaciones.</div>
+        </section>
+    </div>
+    <script src="/assets/js/whitelist.js"></script>
+</body>
+</html>

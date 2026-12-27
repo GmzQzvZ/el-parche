@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Examen — El Parche RP</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/whitelist.css">
+</head>
+<body class="vp-body">
+    <main class="vp-shell vp-exam">
+        <div class="vp-exam-top">
+            <a class="vp-brand" href="/whitelist.html">EL PARCHE <span>RP</span></a>
+            <div id="timer" class="vp-timer">--:--</div>
+        </div>
+        <div id="examMessage" class="vp-card">Cargando examen...</div>
+        <section id="questionCard" class="vp-question vp-hidden">
+            <p id="questionCounter" class="vp-accent"></p>
+            <h2 id="questionPrompt"></h2>
+            <div id="options" class="vp-options"></div>
+            <div class="vp-actions">
+                <button id="previousButton" class="vp-button secondary" type="button">Anterior</button>
+                <button id="nextButton" class="vp-button" type="button">Guardar y continuar</button>
+            </div>
+        </section>
+        <button id="submitButton" class="vp-button vp-hidden" type="button" style="margin-top:18px">Enviar examen</button>
+    </main>
+    <script src="/assets/js/exam.js"></script>
+</body>
+</html>

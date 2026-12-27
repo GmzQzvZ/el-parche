@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manual Operativo EMS | El Parche RP</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="pageSidebar" aria-expanded="false">☰</button>
+
+    <div class="modules-nav" id="modulesNav">
+        <button type="button" class="modules-toggle" aria-expanded="false" aria-controls="modulesList">Normativas ▾</button>
+        <ul id="modulesList" hidden>
+            <li><a href="/normativa.html">🏠 Normativa</a></li>
+            <li><a href="/general.html">📘 General</a></li>
+            <li><a href="/policia.html">🚓 Policía</a></li>
+            <li><a href="/ems.html" aria-current="page">🚑 EMS</a></li>
+            <li><a href="/mecanicos.html">🔧 Mecánicos</a></li>
+            <li><a href="/civiles.html">🧑‍🤝‍🧑 Civiles</a></li>
+            <li><a href="/zombies.html">🧟 Normativa Zombi</a></li>
+            <li><a href="/creator.html">🚀 Creador de Contenido</a></li>
+            <li><a href="/conflictos.html">📜 Resolución de Conflictos</a></li>
+        </ul>
+    </div>
+
+    <aside class="sidebar" id="pageSidebar">
+        <img src="/assets/images/Logo_El_Parche.png" alt="Logo de El Parche RP" class="sidebar-logo">
+        <h2>📘 El Parche RP</h2>
+
+        <h3>Índice</h3>
+        <nav>
+            <a href="#objetivo">🎯 Objetivo</a>
+            <a href="#ems">🏥 Facción EMS</a>
+            <a href="#jerga">📻 Jerga Radial EMS</a>
+            <a href="#normas">📜 Normas & Disciplina</a>
+            <a href="#academia">🎓 Academia & Exámenes</a>
+            <a href="#avanzados">🧠 Protocolos Avanzados</a>
+            <a href="#policia">🧑⚖ Protocolos con Policía</a>
+            <a href="#eventos">🗺 Eventos Especiales</a>
+            <a href="#lore">🏛 Lore & Heridas</a>
+            <a href="#protocolo-infeccion">☣️ Posible infección</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="search-box">
+            <input type="search" id="searchInput" aria-label="Buscar en Manual EMS" placeholder="🔍 Buscar en Manual EMS...">
+        </div>
+
+        <section id="objetivo">
+            <h1>Manual Operativo EMS</h1>
+            <p><strong>Servidor FiveM Roleplay El Parche</strong></p>
+            <h2>🎯 Objetivo del Manual</h2>
+            <p>
+                Este manual establece las funciones, protocolos, procedimientos y jerga que deben seguir los miembros de
+                EMS (Servicios Médicos de Emergencia), garantizando un Roleplay realista, ordenado y coherente.
+            </p>
+            <p><em>Regla de oro: Si no está en el manual, actúa con lógica, realismo y buen rol.</em></p>
+        </section>
+
+        <section id="ems">
+            <h2>🏥 FACCIÓN EMS</h2>
+            <h3>📌 Funciones Principales</h3>
+            <ul>
+                <li>Atención prehospitalaria a civiles y fuerzas del orden.</li>
+                <li>Estabilización de pacientes en escena.</li>
+                <li>Traslado seguro a centros médicos.</li>
+                <li>Evaluación médica y triage.</li>
+                <li>Certificación de fallecimiento (cuando aplique).</li>
+                <li>Apoyo sanitario en eventos especiales.</li>
+            </ul>
+
+            <h3>🧑⚕ Rangos EMS</h3>
+            <ul>
+                <li>Director Médico</li>
+                <li>Subdirector</li>
+                <li>Médico</li>
+                <li>Paramédico</li>
+                <li>Enfermero</li>
+                <li>Aspirante EMS</li>
+            </ul>
+
+            <h3>🚑 Procedimiento de Atención EMS</h3>
+            <h4>1. Recepción del Aviso</h4>
+            <ul>
+                <li>Se recibe llamado vía radio o central.</li>
+                <li>Confirmar: Ubicación, Tipo de emergencia, Número de víctimas.</li>
+            </ul>
+            <h4>2. Desplazamiento</h4>
+            <ul>
+                <li>Activar luces y sirena solo si la situación lo amerita.</li>
+                <li>Conducir de forma realista, no kamikaze.</li>
+            </ul>
+            <h4>3. Evaluación en Escena</h4>
+            <ul>
+                <li>Asegurar la zona.</li>
+                <li>Evaluar consciencia, respiración y pulso.</li>
+                <li>Aplicar triage si hay múltiples víctimas.</li>
+            </ul>
+            <h4>4. Tratamiento</h4>
+            <ul>
+                <li>Primeros auxilios.</li>
+                <li>Estabilización básica o avanzada según rol.</li>
+            </ul>
+            <h4>5. Traslado</h4>
+            <ul>
+                <li>Informar por radio estado del paciente.</li>
+                <li>Trasladar al hospital más cercano.</li>
+            </ul>
+            <h4>6. Cierre</h4>
+            <ul>
+                <li>Registrar el caso (si el servidor lo exige).</li>
+                <li>Reportar finalización del servicio.</li>
+            </ul>
+
+            <h3>⚰ Protocolo de Fallecimiento</h3>
+            <ul>
+                <li>Verificar signos vitales.</li>
+                <li>Confirmar muerte bajo criterios RP.</li>
+                <li>Comunicar a central.</li>
+                <li>No revivir sin autorización administrativa o mecánica médica válida.</li>
+            </ul>
+        </section>
+
+        <section id="jerga">
+            <h2>📻 Jerga Radial EMS</h2>
+            <table>
+                <tr>
+                    <th>Código</th>
+                    <th>Significado</th>
+                </tr>
+                <tr>
+                    <td>10-4</td>
+                    <td>Recibido</td>
+                </tr>
+                <tr>
+                    <td>10-7</td>
+                    <td>Fuera de servicio</td>
+                </tr>
+                <tr>
+                    <td>10-8</td>
+                    <td>En servicio</td>
+                </tr>
+                <tr>
+                    <td>10-20</td>
+                    <td>Ubicación</td>
+                </tr>
+                <tr>
+                    <td>10-23</td>
+                    <td>En escena</td>
+                </tr>
+                <tr>
+                    <td>10-97</td>
+                    <td>Llegada confirmada</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #ffcccc; color: #990000;">Código Rojo</td>
+                    <td>Emergencia vital</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #fff4cc; color: #997a00;">Código Amarillo</td>
+                    <td>Emergencia moderada</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #ccffcc; color: #006600;">Código Verde</td>
+                    <td>Lesiones leves</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #333; color: #fff;">Código Negro</td>
+                    <td>Fallecido</td>
+                </tr>
+                <tr>
+                    <td>Código Blanco</td>
+                    <td>Traslado hospitalario</td>
+                </tr>
+                <tr>
+                    <td>Código Azul</td>
+                    <td>Paciente crítico</td>
+                </tr>
+                <tr>
+                    <td>Central</td>
+                    <td>Control de comunicaciones</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="normas">
+            <h2>📜 Normas y Disciplina</h2>
+            <h3>Normas Generales de Rol</h3>
+            <ul>
+                <li>Prohibido powergaming.</li>
+                <li>Prohibido metagaming.</li>
+                <li>Respeto absoluto a la jerarquía.</li>
+                <li>Uso obligatorio de radio en servicio.</li>
+                <li>Prohibido abusar de revivir.</li>
+            </ul>
+
+            <h3>⚖ Régimen Disciplinario</h3>
+            <ul>
+                <li><strong>Falta leve:</strong> Advertencia</li>
+                <li><strong>Falta media:</strong> Suspensión</li>
+                <li><strong>Falta grave:</strong> Expulsión de la facción</li>
+            </ul>
+            <p><em>🚀 Filosofía: Salvar vidas es prioridad, hacer buen rol es obligación.</em></p>
+
+            <h3>🕒 Protocolo On Duty / Off Duty</h3>
+            <p><strong>On Duty:</strong> Uniforme obligatorio, uso de radio activo, respeto total a rangos.</p>
+            <p><strong>Off Duty:</strong> Prohibido usar beneficios de facción, no intervenir en emergencias.</p>
+
+            <h3>🎭 Distinción IC / OOC</h3>
+            <p>Problemas IC se resuelven IC. OOC solo vía staff. Prohibido mezclar información.</p>
+
+            <h3>📜 Reglamento Interno Avanzado</h3>
+            <p><strong>Faltas Graves:</strong> Abuso de revive, romper rol de muerte, insubordinación.</p>
+            <p><strong>Sanciones:</strong> Suspensión prolongada, expulsión definitiva.</p>
+        </section>
+
+        <section id="academia">
+            <h2>🎓 Academia, Exámenes y Ascensos</h2>
+            <h3>📚 Formación Inicial</h3>
+            <p>
+                Todo aspirante debe completar la Academia de Emergencias, la cual incluye:
+                Inducción al rol serio, uso correcto de radio, protocolos básicos, jerarquía y cadena de mando.
+            </p>
+
+            <h3>📝 Evaluaciones</h3>
+            <ul>
+                <li>Examen teórico IC</li>
+                <li>Prueba práctica supervisada</li>
+                <li>Rol evaluado en escenario real</li>
+            </ul>
+            <p>La aprobación de la academia EMS es obligatoria para estar On Duty.</p>
+
+            <h3>Exámenes IC Oficiales</h3>
+            <h4>📘 Examen Teórico (Ejemplo)</h4>
+            <ol>
+                <li>¿Qué procedimiento sigues ante un Código Negro?</li>
+                <li>¿Cuándo un EMS puede ingresar a un tiroteo?</li>
+                <li>Diferencia entre Código Rojo y Amarillo.</li>
+            </ol>
+            <h4>🎭 Examen Práctico</h4>
+            <p>Escenarios: accidente vehicular con múltiples víctimas, atención de heridas por arma de fuego y emergencia médica en evento público.</p>
+
+            <h3>📊 Sistema de Ascensos IC</h3>
+            <p><strong>Requisitos:</strong> Tiempo mínimo en rango, reportes positivos, examen práctico aprobado.</p>
+            <p><strong>Criterios:</strong> Calidad de rol, trabajo en equipo, uso correcto de protocolos.</p>
+            <p>Los ascensos se anuncian IC vía central.</p>
+
+            <h3>Manual de Instructor y Evaluador</h3>
+            <p><strong>Instructor:</strong> Capacita aspirantes, evalúa rol y radio, corrige errores IC.</p>
+            <p><strong>Evaluador:</strong> Supervisa exámenes, aprueba ingreso, emite informes IC.</p>
+        </section>
+
+        <section id="avanzados">
+            <h2>🧠 Protocolos Avanzados</h2>
+            <h3>🔫 Incidentes con Tiroteo</h3>
+            <ul>
+                <li>EMS <strong>NO</strong> ingresa hasta que la Policía confirme que la escena es segura.</li>
+                <li>Prioridad a cobertura y seguridad.</li>
+                <li>Triage táctico una vez la escena esté asegurada.</li>
+            </ul>
+
+            <h3>🌪 Catástrofes y Eventos Masivos</h3>
+            <ul>
+                <li>Activación de Comando de Incidente.</li>
+                <li>Asignación de zonas (caliente, tibia, fría).</li>
+                <li>Coordinación total entre facciones.</li>
+            </ul>
+
+            <h3>☣ Exposición a materiales peligrosos</h3>
+            <ul>
+                <li>No ingreses a una zona contaminada o con materiales peligrosos.</li>
+                <li>Mantén distancia segura y solicita apoyo especializado.</li>
+                <li>Informa a central y espera autorización antes de atender a una persona expuesta.</li>
+            </ul>
+
+            <h3>📋 Sistema de Reportes IC</h3>
+            <p>Todo servicio debe generar un reporte que incluya: Fecha y hora, Unidades involucradas, Tipo de
+                incidente, Acciones realizadas, Resultado final.</p>
+        </section>
+
+        <section id="policia">
+            <h2>🧑⚖ Protocolos con Policía</h2>
+            <ul>
+                <li><strong>Tiroteos:</strong> EMS espera autorización PD. Prioridad a oficiales heridos.</li>
+                <li><strong>Custodia de Pacientes:</strong> PD mantiene custodia. EMS no libera detenidos.</li>
+                <li><strong>Escenas Activas:</strong> EMS respeta perímetros. Toda intervención se coordina
+                    por radio.</li>
+            </ul>
+        </section>
+
+        <section id="eventos">
+            <h2>🗺 Manual de Eventos Especiales</h2>
+            <ul>
+                <li><strong>Maratones / Eventos Deportivos:</strong> Puestos médicos fijos. Ambulancias estratégicas.
+                </li>
+                <li><strong>Conciertos / Multitudes:</strong> Triage preventivo. Comunicación constante con central.
+                </li>
+                <li><strong>Desastres Masivos:</strong> Activación de protocolo catastrófico. Comando unificado.</li>
+            </ul>
+        </section>
+
+        <section id="lore">
+            <h2>🏛 Lore y Salud</h2>
+            <h3>Cadena de Mando en Incidentes Mayores</h3>
+            <ol>
+                <li>Comandante del Incidente (mayor rango en escena)</li>
+                <li>Jefe de Operaciones</li>
+                <li>Jefe Médico</li>
+                <li>Unidades tácticas</li>
+            </ol>
+
+            <h3>🩸 Sistema de Heridas y Recuperación</h3>
+            <ul>
+                <li><strong>Leve:</strong> curación en sitio.</li>
+                <li><strong>Moderado:</strong> traslado obligatorio.</li>
+                <li><strong>Grave:</strong> inconsciencia.</li>
+                <li><strong>Crítico:</strong> riesgo de muerte.</li>
+            </ul>
+            <p><strong>Inconsciencia:</strong> Duración mínima RP. Prohibido levantarse sin atención médica.</p>
+            <p><strong>Recuperación:</strong> Tiempo acorde al daño. Secuelas opcionales para rol extendido.</p>
+
+            <h3>Lore Oficial</h3>
+            <p>
+                El servicio EMS opera bajo una estructura coordinada por una central médica. Su personal prioriza la
+                atención de pacientes, la seguridad en escena y la continuidad narrativa del servidor.
+            </p>
+            <p><em>El servicio EMS no es un NPC con sirena: es un pilar del rol.</em></p>
+            <p><strong>Filosofía Avanzada:</strong> Un buen profesional EMS no corre por XP, corre por historia.</p>
+        </section>
+
+        <section id="protocolo-infeccion">
+            <h2>Protocolo especial: posible infección</h2>
+            <ul>
+                <li>Tratar los síntomas con seriedad sin confirmar una infección por intuición ni por información OOC.</li>
+                <li>Si existe riesgo biológico durante un evento oficial, solicitar apoyo, establecer una zona segura y usar el equipo de protección disponible en el rol.</li>
+                <li>No exponer deliberadamente a otros pacientes ni ocultar síntomas relevantes al personal médico dentro del rol.</li>
+                <li>Los procedimientos de aislamiento, diagnóstico y traslado deben seguir la información disponible IC y las instrucciones del evento oficial.</li>
+                <li>El personal EMS no debe inventar curas definitivas ni inmunidad sin respaldo narrativo o autorización del sistema del servidor.</li>
+            </ul>
+            <p>Consultar también la <a href="/zombies.html">Normativa Zombi</a>.</p>
+        </section>
+
+        <footer class="site-footer">
+            <p>Únete a nuestro Discord:</p>
+            <div class="social-links">
+                <a href="https://discord.gg/BKk8nbKr6P" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+            <p>&copy; 2026 El Parche RP. Desarrollado por Kaphex Team.</p>
+        </footer>
+    </main>
+
+    <script src="/assets/js/app.js"></script>
+</body>
+
+</html>

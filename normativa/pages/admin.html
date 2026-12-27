@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración — El Parche RP</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/whitelist.css">
+</head>
+<body class="vp-body">
+    <div class="vp-shell">
+        <nav class="vp-nav">
+            <a class="vp-brand" href="/index.html">EL PARCHE <span>STAFF</span></a>
+            <div class="vp-nav-links">
+                <a href="/whitelist.html">Whitelist</a>
+                <a href="/normativa.html">Normativa</a>
+            </div>
+        </nav>
+        <div id="adminMessage" class="vp-card" style="margin-top:24px">Comprobando permisos...</div>
+        <div id="adminApp" class="vp-hidden">
+            <div class="vp-tabs">
+                <button class="vp-tab active" data-tab="dashboard">Resumen</button>
+                <button class="vp-tab" data-tab="candidates">Aspirantes</button>
+                <button class="vp-tab" data-tab="attempts">Intentos</button>
+                <button class="vp-tab" data-tab="questions">Preguntas</button>
+                <button class="vp-tab" data-tab="settings">Configuración</button>
+                <button class="vp-tab" data-tab="roles">Permisos</button>
+            </div>
+            <section id="dashboard" class="vp-tab-panel"></section>
+            <section id="candidates" class="vp-tab-panel vp-hidden"></section>
+            <section id="attempts" class="vp-tab-panel vp-hidden"></section>
+            <section id="questions" class="vp-tab-panel vp-hidden"></section>
+            <section id="settings" class="vp-tab-panel vp-hidden"></section>
+            <section id="roles" class="vp-tab-panel vp-hidden"></section>
+        </div>
+    </div>
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

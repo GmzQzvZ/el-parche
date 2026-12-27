@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/pages/index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/pages/index.html"
+    },
+    {
+      "source": "/normativa.html",
+      "destination": "/pages/normativa.html"
+    },
+    {
+      "source": "/normativa",
+      "destination": "/pages/normativa.html"
+    },
+    {
+      "source": "/general.html",
+      "destination": "/pages/normativa/general.html"
+    },
+    {
+      "source": "/general",
+      "destination": "/pages/normativa/general.html"
+    },
+    {
+      "source": "/policia.html",
+      "destination": "/pages/normativa/policia.html"
+    },
+    {
+      "source": "/policia",
+      "destination": "/pages/normativa/policia.html"
+    },
+    {
+      "source": "/ems.html",
+      "destination": "/pages/normativa/ems.html"
+    },
+    {
+      "source": "/ems",
+      "destination": "/pages/normativa/ems.html"
+    },
+    {
+      "source": "/mecanicos.html",
+      "destination": "/pages/normativa/mecanicos.html"
+    },
+    {
+      "source": "/mecanicos",
+      "destination": "/pages/normativa/mecanicos.html"
+    },
+    {
+      "source": "/civiles.html",
+      "destination": "/pages/normativa/civiles.html"
+    },
+    {
+      "source": "/civiles",
+      "destination": "/pages/normativa/civiles.html"
+    },
+    {
+      "source": "/zombies.html",
+      "destination": "/pages/normativa/zombies.html"
+    },
+    {
+      "source": "/zombies",
+      "destination": "/pages/normativa/zombies.html"
+    },
+    {
+      "source": "/creator.html",
+      "destination": "/pages/normativa/creator.html"
+    },
+    {
+      "source": "/creator",
+      "destination": "/pages/normativa/creator.html"
+    },
+    {
+      "source": "/conflictos.html",
+      "destination": "/pages/normativa/conflictos.html"
+    },
+    {
+      "source": "/conflictos",
+      "destination": "/pages/normativa/conflictos.html"
+    },
+    {
+      "source": "/whitelist.html",
+      "destination": "/pages/whitelist.html"
+    },
+    {
+      "source": "/whitelist",
+      "destination": "/pages/whitelist.html"
+    },
+    {
+      "source": "/exam.html",
+      "destination": "/pages/exam.html"
+    },
+    {
+      "source": "/exam",
+      "destination": "/pages/exam.html"
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/pages/admin.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/pages/admin.html"
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "memory": 1024,
+      "maxDuration": 10
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

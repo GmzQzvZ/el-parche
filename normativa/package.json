@@ -1,0 +1,19 @@
+{
+  "name": "el-parche-rp-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio oficial y whitelist de El Parche RP",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "db:migrate": "node db/migrate.js",
+    "db:seed": "node db/seed.js",
+    "test": "node --check api/lib/db.js && node --check api/lib/http.js && node --check api/lib/session.js && node --check api/lib/discord.js && node --check api/lib/discord-report.js && node --check api/lib/exam.js && node --check api/lib/rate-limit.js && node --check db/migrate.js && node --check db/seed.js && node --check db/questions.js && node --check assets/js/whitelist.js && node --check assets/js/exam.js && node --check assets/js/admin.js && node --check scripts/start.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
