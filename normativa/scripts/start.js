@@ -121,21 +121,41 @@ async function handleApi(request, response) {
 
 function resolveRequest(requestUrl) {
   const pathname = decodeURIComponent(new URL(requestUrl, "http://localhost").pathname);
-  const rewrite = vercelConfig.rewrites.find((item) => item.source === pathname);
-  const relativePath = rewrite
-    ? rewrite.destination.replace(/^\/+/, "")
+  const route = (vercelConfig.routes || []).find((item) => {
+    if (!item.src || !item.dest) return false;
+    try {
+      return new RegExp(`^(?:${item.src})$`).test(pathname);
+    } catch {
+      return false;
+    }
+  });
+  const rewrite = (vercelConfig.rewrites || []).find((item) => item.source === pathname);
+  const destination = route?.dest || rewrite?.destination;
+  const relativePath = destination
+    ? destination.split("?", 1)[0].replace(/^\/+/, "")
     : pathname.replace(/^\/+/, "");
-  const resolved = path.resolve(root, relativePath);
+  let resolved = path.resolve(root, relativePath);
   if (resolved !== root && !resolved.startsWith(`${root}${path.sep}`)) {
     return null;
+  }
+  if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) {
+    resolved = path.join(resolved, "index.html");
+  } else if (!path.extname(resolved) && !fs.existsSync(resolved) && fs.existsSync(`${resolved}.html`)) {
+    resolved = `${resolved}.html`;
   }
   return resolved;
 }
 
 const server = http.createServer((request, response) => {
-  const pathname = new URL(request.url, "http://localhost").pathname;
+  const url = new URL(request.url, "http://localhost");
+  const pathname = url.pathname;
   if (pathname.startsWith("/api/")) {
     handleApi(request, response);
+    return;
+  }
+  if (vercelConfig.cleanUrls && pathname.endsWith(".html")) {
+    response.writeHead(308, { Location: `${pathname.slice(0, -5)}${url.search}` });
+    response.end();
     return;
   }
   const filePath = resolveRequest(request.url);
