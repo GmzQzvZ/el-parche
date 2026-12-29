@@ -23,59 +23,59 @@
     },
     {
       "src": "/",
-      "dest": "/pages/index.html"
+      "dest": "/pages"
     },
     {
       "src": "/index.html",
-      "dest": "/pages/index.html"
+      "dest": "/pages"
     },
     {
       "src": "/normativa",
-      "dest": "/pages/normativa.html"
+      "dest": "/pages/normativa"
     },
     {
       "src": "/general",
-      "dest": "/pages/normativa/general.html"
+      "dest": "/pages/normativa/general"
     },
     {
       "src": "/policia",
-      "dest": "/pages/normativa/policia.html"
+      "dest": "/pages/normativa/policia"
     },
     {
       "src": "/ems",
-      "dest": "/pages/normativa/ems.html"
+      "dest": "/pages/normativa/ems"
     },
     {
       "src": "/mecanicos",
-      "dest": "/pages/normativa/mecanicos.html"
+      "dest": "/pages/normativa/mecanicos"
     },
     {
       "src": "/civiles",
-      "dest": "/pages/normativa/civiles.html"
+      "dest": "/pages/normativa/civiles"
     },
     {
       "src": "/zombies",
-      "dest": "/pages/normativa/zombies.html"
+      "dest": "/pages/normativa/zombies"
     },
     {
       "src": "/creator",
-      "dest": "/pages/normativa/creator.html"
+      "dest": "/pages/normativa/creator"
     },
     {
       "src": "/conflictos",
-      "dest": "/pages/normativa/conflictos.html"
+      "dest": "/pages/normativa/conflictos"
     },
     {
       "src": "/whitelist",
-      "dest": "/pages/whitelist.html"
+      "dest": "/pages/whitelist"
     },
     {
       "src": "/exam",
-      "dest": "/pages/exam.html"
+      "dest": "/pages/exam"
     },
     {
       "src": "/admin",
-      "dest": "/pages/admin.html"
+      "dest": "/pages/admin"
     },
     {
       "handle": "filesystem"
