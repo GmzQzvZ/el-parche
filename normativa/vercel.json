@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/**/*.js",
+      "src": "api/router.js",
       "use": "@vercel/node"
     },
     {
@@ -17,6 +17,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/router?route=$1"
+    },
     {
       "source": "/",
       "destination": "/pages/index.html"
