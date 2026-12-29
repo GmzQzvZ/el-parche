@@ -22,59 +22,59 @@
       "dest": "/api/router.js?route=$1"
     },
     {
-      "src": "^/$",
+      "src": "/",
       "dest": "/pages/index.html"
     },
     {
-      "src": "^/index\\.html$",
+      "src": "/index.html",
       "dest": "/pages/index.html"
     },
     {
-      "src": "^/normativa(?:\\.html)?$",
+      "src": "/normativa",
       "dest": "/pages/normativa.html"
     },
     {
-      "src": "^/general(?:\\.html)?$",
+      "src": "/general",
       "dest": "/pages/normativa/general.html"
     },
     {
-      "src": "^/policia(?:\\.html)?$",
+      "src": "/policia",
       "dest": "/pages/normativa/policia.html"
     },
     {
-      "src": "^/ems(?:\\.html)?$",
+      "src": "/ems",
       "dest": "/pages/normativa/ems.html"
     },
     {
-      "src": "^/mecanicos(?:\\.html)?$",
+      "src": "/mecanicos",
       "dest": "/pages/normativa/mecanicos.html"
     },
     {
-      "src": "^/civiles(?:\\.html)?$",
+      "src": "/civiles",
       "dest": "/pages/normativa/civiles.html"
     },
     {
-      "src": "^/zombies(?:\\.html)?$",
+      "src": "/zombies",
       "dest": "/pages/normativa/zombies.html"
     },
     {
-      "src": "^/creator(?:\\.html)?$",
+      "src": "/creator",
       "dest": "/pages/normativa/creator.html"
     },
     {
-      "src": "^/conflictos(?:\\.html)?$",
+      "src": "/conflictos",
       "dest": "/pages/normativa/conflictos.html"
     },
     {
-      "src": "^/whitelist(?:\\.html)?$",
+      "src": "/whitelist",
       "dest": "/pages/whitelist.html"
     },
     {
-      "src": "^/exam(?:\\.html)?$",
+      "src": "/exam",
       "dest": "/pages/exam.html"
     },
     {
-      "src": "^/admin(?:\\.html)?$",
+      "src": "/admin",
       "dest": "/pages/admin.html"
     },
     {
