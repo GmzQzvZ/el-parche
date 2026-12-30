@@ -25,6 +25,24 @@
         </section>
         <button id="submitButton" class="vp-button vp-hidden" type="button" style="margin-top:18px">Enviar examen</button>
     </main>
+    <div id="preExamModal" class="vp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preExamTitle">
+        <section class="vp-modal">
+            <p class="vp-accent">Antes de comenzar</p>
+            <h1 id="preExamTitle">¿Cómo funciona el examen?</h1>
+            <ul class="vp-modal-list">
+                <li>Responderás entre 20 y 25 preguntas seleccionadas al azar y organizadas por secciones.</li>
+                <li>Las preguntas aparecen una por una. Debes registrar una respuesta para cada una antes de enviar.</li>
+                <li>El tiempo comienza cuando pulses <strong>Comenzar examen</strong>.</li>
+                <li>Cambiar de pestaña o ventana, minimizar, salir de pantalla completa o redimensionar la ventana puede anular el intento.</li>
+            </ul>
+            <p class="vp-muted">Si todavía no quieres presentarlo, pulsa “Cancelar y volver”. No se iniciará ni consumirá un intento.</p>
+            <p id="preExamError" class="vp-error" role="alert"></p>
+            <div class="vp-modal-actions">
+                <button id="cancelExamButton" class="vp-button secondary" type="button">Cancelar y volver</button>
+                <button id="beginExamButton" class="vp-button" type="button">Comenzar examen</button>
+            </div>
+        </section>
+    </div>
     <script src="/assets/js/exam.js"></script>
 </body>
 </html>

@@ -1,5 +1,4 @@
 const params = new URLSearchParams(window.location.search);
-const attemptId = params.get("attempt");
 const modality = params.get("modality") || "fundamentos";
 const questionCard = document.getElementById("questionCard");
 const examMessage = document.getElementById("examMessage");
@@ -10,6 +9,10 @@ const previousButton = document.getElementById("previousButton");
 const nextButton = document.getElementById("nextButton");
 const submitButton = document.getElementById("submitButton");
 const timer = document.getElementById("timer");
+const preExamModal = document.getElementById("preExamModal");
+const preExamError = document.getElementById("preExamError");
+const beginExamButton = document.getElementById("beginExamButton");
+const cancelExamButton = document.getElementById("cancelExamButton");
 
 let attempt = null;
 let questions = [];
@@ -218,12 +221,26 @@ submitButton.addEventListener("click", async () => {
 });
 
 async function init() {
-    if (!attemptId) {
-        showMessage("Intento no válido.", true);
-        return;
-    }
-    setupAntiCheat();
+    preExamModal.classList.remove("vp-hidden");
+    cancelExamButton.focus();
+}
+
+cancelExamButton.addEventListener("click", () => {
+    window.location.href = "/whitelist.html";
+});
+
+beginExamButton.addEventListener("click", async () => {
+    preExamError.textContent = "";
+    beginExamButton.disabled = true;
+    cancelExamButton.disabled = true;
     try {
+        fullscreenRequested = true;
+        try {
+            await document.documentElement.requestFullscreen();
+        } catch {
+            fullscreenRequested = false;
+        }
+        setupAntiCheat();
         attempt = await api("/api/exams/start", {
             method: "POST",
             body: JSON.stringify({ modality })
@@ -233,15 +250,14 @@ async function init() {
         index = current >= 0 ? current : 0;
         startTimer();
         renderQuestion();
-        try {
-            fullscreenRequested = true;
-            await document.documentElement.requestFullscreen();
-        } catch {
-            fullscreenRequested = false;
-        }
+        preExamModal.classList.add("vp-hidden");
     } catch (error) {
-        showMessage(error.message, true);
+        if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+        fullscreenRequested = false;
+        preExamError.textContent = error.message;
+        beginExamButton.disabled = false;
+        cancelExamButton.disabled = false;
     }
-}
+});
 
 init();

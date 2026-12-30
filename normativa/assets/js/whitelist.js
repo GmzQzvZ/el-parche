@@ -66,17 +66,7 @@ async function loadAuth() {
 
 startButton.addEventListener("click", async () => {
     startMessage.textContent = "";
-    startButton.disabled = true;
-    try {
-        const data = await api("/api/exams/start", {
-            method: "POST",
-            body: JSON.stringify({ modality: modalitySelect.value })
-        });
-        window.location.href = `exam.html?attempt=${encodeURIComponent(data.attemptId)}&modality=${encodeURIComponent(modalitySelect.value)}`;
-    } catch (error) {
-        startMessage.textContent = error.message;
-        startButton.disabled = false;
-    }
+    window.location.href = `exam.html?modality=${encodeURIComponent(modalitySelect.value)}`;
 });
 
 logoutButton.addEventListener("click", async () => {
