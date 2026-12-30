@@ -6,12 +6,13 @@ module.exports = async function handler(req, res) {
   try {
     const result = await query(
       `SELECT m.slug,m.name,m.description,m.question_count,m.time_limit_seconds,
-              m.min_score,m.attempt_limit,m.cooldown_seconds,m.supervision_rules
+              m.min_score,m.attempt_limit,m.cooldown_seconds,m.supervision_rules,m.exam_kind
        FROM modalities m WHERE m.enabled=true ORDER BY m.id`
     );
     sendJson(res, 200, {
       modalities: result.rows.map((row) => ({
         slug: row.slug,
+        examKind: row.exam_kind || "general",
         name: row.name,
         description: row.description,
         questionCount: row.question_count,

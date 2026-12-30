@@ -29,6 +29,7 @@ async function getExamConfig(modalitySlug) {
     name: row.name,
     description: row.description,
     enabled: row.enabled,
+    examKind: row.exam_kind || "general",
     questionCount: Number(row.question_count || defaults.questionCount || 15),
     timeLimitSeconds: Number(row.time_limit_seconds || defaults.timeLimitSeconds || 1200),
     minScore: Number(row.min_score || defaults.minScore || 80),

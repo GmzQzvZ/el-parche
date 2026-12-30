@@ -30,7 +30,7 @@ function escapeHtml(value) {
 async function loadConfig() {
     const data = await api("/api/exams/config");
     modalitySelect.innerHTML = data.modalities
-        .map((item) => `<option value="${escapeHtml(item.slug)}">${escapeHtml(item.name)} — ${escapeHtml(item.questionCount)} preguntas</option>`)
+        .map((item) => `<option value="${escapeHtml(item.slug)}">${escapeHtml(item.name)} · ${escapeHtml(item.questionCount)} preguntas${item.examKind === "faction" ? " · requiere whitelist Discord" : ""}</option>`)
         .join("");
 }
 

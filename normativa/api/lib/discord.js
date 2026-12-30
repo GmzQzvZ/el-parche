@@ -54,9 +54,50 @@ async function getDiscordUser(accessToken) {
   return response.json();
 }
 
+function discordBotConfig() {
+  const missing = ["DISCORD_BOT_TOKEN", "DISCORD_GUILD_ID"].filter((key) => !process.env[key]?.trim());
+  if (missing.length) throw new Error(`Falta configurar ${missing.join(" y ")}.`);
+  return { token: process.env.DISCORD_BOT_TOKEN, guildId: process.env.DISCORD_GUILD_ID };
+}
+
+async function discordBotRequest(path, options = {}) {
+  const { token } = discordBotConfig();
+  const response = await fetch(`https://discord.com/api/v10${path}`, {
+    ...options,
+    headers: {
+      Authorization: `Bot ${token}`,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok && response.status !== 404) {
+    const error = new Error(`Discord respondió ${response.status}.`);
+    error.status = response.status;
+    throw error;
+  }
+  if (response.status === 404) return null;
+  if (response.status === 204) return {};
+  return response.json();
+}
+
+async function getGuildMember(discordId) {
+  const { guildId } = discordBotConfig();
+  return discordBotRequest(`/guilds/${guildId}/members/${discordId}`);
+}
+
+async function setGuildRole(discordId, roleId, shouldHave) {
+  const { guildId } = discordBotConfig();
+  return discordBotRequest(`/guilds/${guildId}/members/${discordId}/roles/${roleId}`, {
+    method: shouldHave ? "PUT" : "DELETE",
+    body: shouldHave ? "{}" : undefined
+  });
+}
+
 module.exports = {
   discordAuthorizeUrl,
   exchangeCode,
   getDiscordUser,
+  getGuildMember,
+  setGuildRole,
   missingOAuthConfig
 };

@@ -195,13 +195,13 @@ async function loadSettings() {
     document.getElementById("settings").innerHTML = `
         <div class="vp-card"><h2>Configuración del examen</h2>
         <form id="settingsForm" class="vp-form">
-            <label>Preguntas por intento<input name="questionCount" type="number" value="${first.question_count || 15}"></label>
+            <label>Preguntas por intento<input name="questionCount" type="number" min="20" max="25" value="${first.question_count || 25}"></label>
             <label>Tiempo máximo (segundos)<input name="timeLimitSeconds" type="number" value="${first.time_limit_seconds || 1200}"></label>
             <label>Puntuación mínima<input name="minScore" type="number" value="${first.min_score || 80}"></label>
             <label>Límite de intentos<input name="attemptLimit" type="number" value="${first.attempt_limit || 3}"></label>
             <label>Espera entre intentos (segundos)<input name="cooldownSeconds" type="number" value="${first.cooldown_seconds || 3600}"></label>
             <label>Reglas de supervisión JSON<textarea name="supervisionRules" rows="4">${JSON.stringify(first.supervision_rules || {})}</textarea></label>
-            <label>Modalidades habilitadas<input name="modalities" value="${data.modalities.map((item) => item.id).join(",")}"></label>
+            <label>Exámenes habilitados (ID separados por coma)<input name="modalities" value="${data.modalities.filter((item) => item.enabled).map((item) => item.id).join(",")}"></label>
             <button class="vp-button" type="submit">Guardar configuración</button>
         </form></div>`;
     document.getElementById("settingsForm").addEventListener("submit", async (event) => {

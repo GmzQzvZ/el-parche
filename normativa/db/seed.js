@@ -49,8 +49,8 @@ async function seed() {
 
     const categoryRows = await client.query("SELECT id, slug FROM categories");
     const categoryBySlug = Object.fromEntries(categoryRows.rows.map((row) => [row.slug, row.id]));
-    const modalityRows = await client.query("SELECT id FROM modalities");
-    const modalityIds = modalityRows.rows.map((row) => row.id);
+    const modalityRows = await client.query("SELECT id,slug FROM modalities");
+    const modalityRecords = modalityRows.rows;
 
     for (const item of questions) {
       const existing = await client.query(
@@ -99,17 +99,24 @@ async function seed() {
         );
         questionId = inserted.rows[0].id;
       }
-      for (const modalityId of modalityIds) {
+      const applicable = modalityRecords.filter((modality) => {
+        if (modality.slug === "fundamentos") return true;
+        if (modality.slug === "policia") return ["general", "policia"].includes(item.category);
+        if (modality.slug === "ems") return ["general", "ems"].includes(item.category);
+        if (modality.slug === "mecanicos") return ["general", "mecanicos"].includes(item.category);
+        return ["general", "fundamentos", "practica", "criterio"].includes(modality.slug);
+      });
+      for (const modality of applicable) {
         await client.query(
           "INSERT INTO question_modalities (question_id,modality_id) VALUES ($1,$2) ON CONFLICT DO NOTHING",
-          [questionId, modalityId]
+          [questionId, modality.id]
         );
       }
     }
 
     await client.query(
       `INSERT INTO settings (key,value) VALUES
-       ('exam', '{"questionCount":15,"timeLimitSeconds":1200,"minScore":80,"attemptLimit":3,"cooldownSeconds":3600,"supervisionRules":{"desktopResizeStrict":true,"mobileResizeStrict":false}}')
+       ('exam', '{"questionCount":25,"timeLimitSeconds":1800,"minScore":80,"attemptLimit":3,"cooldownSeconds":3600,"supervisionRules":{"desktopResizeStrict":true,"mobileResizeStrict":false}}')
        ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value,updated_at=NOW()`
     );
     await client.query("COMMIT");

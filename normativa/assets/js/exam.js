@@ -113,7 +113,10 @@ function setupAntiCheat() {
 function renderQuestion() {
     const question = questions[index];
     questionPrompt.textContent = question.prompt;
-    questionCounter.textContent = `Pregunta ${index + 1} de ${questions.length} · ${question.type === "open" ? "Respuesta abierta" : "Selección"}`;
+    const section = question.category || "General";
+    const sectionPosition = questions.slice(0, index + 1).filter((item) => (item.category || "General") === section).length;
+    const sectionTotal = questions.filter((item) => (item.category || "General") === section).length;
+    questionCounter.textContent = `${section} · Pregunta ${sectionPosition} de ${sectionTotal} · Sección ${section} (${index + 1} de ${questions.length})`;
     options.innerHTML = "";
     if (question.type === "open") {
         const textarea = document.createElement("textarea");

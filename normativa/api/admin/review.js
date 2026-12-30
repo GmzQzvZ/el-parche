@@ -1,7 +1,7 @@
 const { requireMethod, parseJson, sendJson, safeError } = require("../lib/http");
 const { requireAdmin } = require("../lib/session");
 const { query, withTransaction } = require("../lib/db");
-const { notifyAttempt } = require("../lib/discord-report");
+const { notifyAttempt, assignApprovedRole } = require("../lib/discord-report");
 
 module.exports = async function handler(req, res) {
   if (!requireMethod(req, res, ["POST"])) return;
@@ -87,8 +87,16 @@ module.exports = async function handler(req, res) {
       );
       return { status, score: normalizedScore, correctCount, incorrectCount, openCount };
     });
+    let roleAssignment = { skipped: true };
+    if (result.status === "APROBADO") {
+      try {
+        roleAssignment = await assignApprovedRole(attemptId);
+      } catch (error) {
+        roleAssignment = { assigned: false, error: error.message };
+      }
+    }
     await notifyAttempt(attemptId, result.status);
-    sendJson(res, 200, result);
+    sendJson(res, 200, { ...result, roleAssignment });
   } catch (error) {
     sendJson(res, 400, safeError(error));
   }

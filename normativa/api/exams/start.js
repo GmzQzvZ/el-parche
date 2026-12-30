@@ -3,6 +3,17 @@ const { requireUser } = require("../lib/session");
 const { query, withTransaction } = require("../lib/db");
 const { getExamConfig, getAttemptQuestions } = require("../lib/exam");
 const { checkRateLimit } = require("../lib/rate-limit");
+const { getGuildMember } = require("../lib/discord");
+const { notifyExamStarted } = require("../lib/discord-report");
+
+function factionRoleId(slug) {
+  try {
+    const roles = JSON.parse(process.env.DISCORD_FACTION_ROLE_IDS || "{}");
+    return roles[slug] || null;
+  } catch {
+    return null;
+  }
+}
 
 module.exports = async function handler(req, res) {
   if (!requireMethod(req, res, ["POST"])) return;
@@ -22,6 +33,22 @@ module.exports = async function handler(req, res) {
     if (!config || !config.enabled) {
       sendJson(res, 400, { error: "Modalidad no disponible." });
       return;
+    }
+    if (config.examKind === "faction") {
+      const whitelistRoleId = process.env.DISCORD_WHITELIST_ROLE_ID;
+      if (!whitelistRoleId || !process.env.DISCORD_BOT_TOKEN || !process.env.DISCORD_GUILD_ID) {
+        sendJson(res, 503, { error: "El acceso a exámenes de facción aún no está configurado." });
+        return;
+      }
+      const member = await getGuildMember(user.discord_id);
+      if (!member || !member.roles?.includes(whitelistRoleId)) {
+        sendJson(res, 403, { error: "Necesitas el rol de whitelist en Discord para presentar este examen." });
+        return;
+      }
+      if (!factionRoleId(config.slug)) {
+        sendJson(res, 503, { error: "El rol de esta facción aún no está configurado." });
+        return;
+      }
     }
 
     const existing = await query(
@@ -77,11 +104,21 @@ module.exports = async function handler(req, res) {
 
     const created = await withTransaction(async (client) => {
       const selected = await client.query(
-        `SELECT q.id,q.points
-         FROM questions q
-         JOIN question_modalities qm ON qm.question_id=q.id
-         WHERE q.active=true AND qm.modality_id=$1
-         ORDER BY RANDOM() LIMIT $2`,
+        `WITH ranked AS (
+           SELECT q.id,q.points,c.name AS section_name,
+                  ROW_NUMBER() OVER (PARTITION BY q.category_id ORDER BY RANDOM()) AS section_position
+           FROM questions q
+           JOIN question_modalities qm ON qm.question_id=q.id
+           LEFT JOIN categories c ON c.id=q.category_id
+           WHERE q.active=true AND qm.modality_id=$1
+         ), selected AS (
+           SELECT id,points,section_name,section_position
+           FROM ranked
+           ORDER BY section_position,section_name NULLS FIRST
+           LIMIT $2
+         )
+         SELECT id,points FROM selected
+         ORDER BY section_name NULLS FIRST,section_position`,
         [config.modalityId, config.questionCount]
       );
       if (selected.rows.length < config.questionCount) {
@@ -111,6 +148,11 @@ module.exports = async function handler(req, res) {
       return attemptRow;
     });
     const questions = await getAttemptQuestions(created.id);
+    try {
+      await notifyExamStarted(created.id);
+    } catch {
+      // El registro en Discord no debe impedir que el examen comience.
+    }
     sendJson(res, 201, {
       attemptId: created.id,
       resumed: false,

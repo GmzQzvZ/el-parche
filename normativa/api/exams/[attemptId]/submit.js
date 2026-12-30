@@ -2,7 +2,7 @@ const { requireMethod, sendJson, safeError } = require("../../lib/http");
 const { requireUser } = require("../../lib/session");
 const { query } = require("../../lib/db");
 const { getAttempt, gradeAttempt, getExamConfig } = require("../../lib/exam");
-const { notifyAttempt } = require("../../lib/discord-report");
+const { notifyAttempt, assignApprovedRole } = require("../../lib/discord-report");
 
 module.exports = async function handler(req, res) {
   if (!requireMethod(req, res, ["POST"])) return;
@@ -51,6 +51,14 @@ module.exports = async function handler(req, res) {
        WHERE id=$7`,
       [grade.status, grade.score, grade.correctCount, grade.incorrectCount, grade.openCount, duration, attemptId]
     );
+    let roleAssignment = { skipped: true };
+    if (grade.status === "APROBADO") {
+      try {
+        roleAssignment = await assignApprovedRole(attemptId);
+      } catch (error) {
+        roleAssignment = { assigned: false, error: error.message };
+      }
+    }
     if (grade.status !== "PENDIENTE_REVISION") {
       await notifyAttempt(attemptId, grade.status);
     }
@@ -59,7 +67,8 @@ module.exports = async function handler(req, res) {
       score: grade.score,
       correctCount: grade.correctCount,
       incorrectCount: grade.incorrectCount,
-      openCount: grade.openCount
+      openCount: grade.openCount,
+      roleAssignment
     });
   } catch (error) {
     sendJson(res, 500, safeError(error));

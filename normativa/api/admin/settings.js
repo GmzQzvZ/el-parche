@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
     const attemptLimit = Number(body.attemptLimit);
     const cooldown = Number(body.cooldownSeconds);
     if (
-      count < 1 || count > 30 ||
+      count < 20 || count > 25 ||
       time < 60 || time > 7200 ||
       minScore < 1 || minScore > 100 ||
       attemptLimit < 1 || attemptLimit > 20 ||
@@ -49,6 +49,11 @@ module.exports = async function handler(req, res) {
           cooldownSeconds: cooldown,
           supervisionRules: body.supervisionRules || {}
         })]
+      );
+      const enabledIds = (body.modalities || []).filter((modality) => modality.enabled !== false).map((modality) => modality.id);
+      await client.query(
+        "UPDATE modalities SET enabled=(id=ANY($1::INTEGER[])),updated_at=NOW()",
+        [enabledIds]
       );
       for (const modality of body.modalities || []) {
         await client.query(
